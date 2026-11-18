@@ -1,0 +1,19 @@
+[dotfiles]
+"~/.config/mise" = { source = "src/mise", mode = "symlink-each" }
+
+"~/.config/starship.toml" = { source = "src/starship/starship.toml", mode = "symlink" }
+
+"~/.zshrc" = { source = "src/zsh/.zshrc", variants = [{ os = "unix" }] }
+
+"~/AppData/Roaming/gitui" = { source = "src/gitui", variants = [{ os = "windows" }] }
+"~/.config/gitui" = { source = "src/gitui", variants = [{ os = "unix" }] }
+
+"~/.config/wezterm" = { source = "src/wezterm" }
+
+"~/Documents/PowerShell" = { source = "src/powershell", variants = [{ os = "windows" }] }
+
+"~/.config/nzskkserv" = { source = "src/nzskkserv", variants = [{ os = "linux" }] }
+"~/AppData/Roaming/nzskkserv" = { source = "src/nzskkserv", variants = [{ os = "windows" }] }
+"~/Library/Application Support/nzskkserv/config.toml" = { source = "src/nzskkserv", variants = [{ os = "macos" }] }
+
+"~/AppData/Roaming/CorvusSKK/config.xml" = { source = "src/corvusskk/config.xml", variants = [{ os = "windows" }] }

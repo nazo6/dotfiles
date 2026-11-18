@@ -1,9 +1,0 @@
-includes = [".dotter/include/windows.toml"]
-packages = [
-  "wezterm",
-  "gitui",
-  "powershell",
-  "starship",
-  "nzskkserv",
-  "corvusskk",
-]

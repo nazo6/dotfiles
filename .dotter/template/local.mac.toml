@@ -1,2 +1,0 @@
-includes = [".dotter/include/unix.toml"]
-packages = ["gitui", "tmux", "starship", "zsh"]
