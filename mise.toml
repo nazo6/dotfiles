@@ -4,6 +4,7 @@
 "~/.config/starship.toml" = { source = "src/starship/starship.toml", mode = "symlink" }
 
 "~/.bashrc" = { source = "src/shell/.bashrc", variants = [{ os = "unix" }] }
+"~/.bash_profile" = { source = "src/shell/.bash_profile", variants = [{ os = "unix" }] }
 "~/.profile" = { source = "src/shell/.profile", variants = [{ os = "unix" }] }
 "~/.zprofile" = { source = "src/shell/.zprofile", variants = [{ os = "unix" }] }
 "~/.zshrc" = { source = "src/shell/.zshrc", variants = [{ os = "unix" }] }
