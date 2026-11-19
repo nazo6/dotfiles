@@ -1,2 +1,10 @@
 [tools]
 node = "lts"
+
+[vars]
+has_eza = "{{ exec(command='command -v eza || true') }}"
+
+[shell_alias]
+ll = "{% if exec(command='command -v eza || true') %}eza -la{% else %}ls -la{% endif %}"
+n = "nvim"
+lg = "lazygit"
