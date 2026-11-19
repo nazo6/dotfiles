@@ -1,5 +1,6 @@
 [tools]
 node = "lts"
+starship = "latest"
 
 [vars]
 has_eza = "{{ exec(command='command -v eza || true') }}"
