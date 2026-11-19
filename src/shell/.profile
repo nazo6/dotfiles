@@ -14,11 +14,6 @@ if command -v ssh-agent > /dev/null 2>&1; then
   eval $(ssh-agent)
 fi
 
-# bash のログインシェル(ssh直後)でも .bashrc を反映する
-if [ -n "$BASH_VERSION" ] && [ -f "$HOME/.bashrc" ]; then
-  . "$HOME/.bashrc"
-fi
-
 # Shim only setup for profile
 if command -v mise > /dev/null 2>&1; then
   eval "$(mise activate bash --shims)"
@@ -32,5 +27,11 @@ if [[ -f /proc/version ]] && grep -i Microsoft /proc/version &> /dev/null; then
 
   # Fix cuda
   export LD_LIBRARY_PATH=/usr/lib/wsl/lib:$LD_LIBRARY_PATH
+fi
+
+# bash のログインシェル(ssh直後)でも .bashrc を反映する
+# mise のセットアップ後に読むこと(starship 等が mise 管理のため)
+if [ -n "$BASH_VERSION" ] && [ -f "$HOME/.bashrc" ]; then
+  . "$HOME/.bashrc"
 fi
 
