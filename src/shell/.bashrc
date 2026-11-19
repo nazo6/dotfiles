@@ -1,4 +1,3 @@
-# 非対話シェルでは何もしない
 case $- in
   *i*) ;;
   *) return ;;
@@ -8,7 +7,6 @@ echo "# You are using bash"
 
 # External tools
 
-# miseを最優先で実行
 if command -v mise &> /dev/null; then
   eval "$(mise activate bash)"
 fi

@@ -32,12 +32,7 @@ alias reload='source ~/.zshrc'
 ##### External tools #####
 
 if type mise &> /dev/null; then
-  if [[ "$OSTYPE" == "cygwin" ]]; then
-    # mise activate script cause error on windows (msys). Just manually adds path
-    export PATH="$HOME/AppData/Local/mise/shims:$PATH"
-  else
-    eval "$(mise activate zsh)"
-  fi
+  eval "$(mise activate zsh)"
 fi
 
 

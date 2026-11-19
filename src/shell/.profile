@@ -10,7 +10,6 @@ fi
 
 # External tools
 
-# 既存のagentがあれば起動しない(ログインのたびに増殖するのを防ぐ)
 if command -v ssh-agent > /dev/null 2>&1 && [ -z "$SSH_AUTH_SOCK" ]; then
   eval "$(ssh-agent -s)" > /dev/null
 fi
