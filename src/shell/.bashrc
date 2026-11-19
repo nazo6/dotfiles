@@ -1,3 +1,9 @@
+# 非対話シェルでは何もしない
+case $- in
+  *i*) ;;
+  *) return ;;
+esac
+
 echo "# You are using bash"
 
 # External tools
@@ -10,7 +16,7 @@ if command -v zoxide &> /dev/null; then
   eval "$(zoxide init bash)"
 fi
 
-if command -v zoxide &> /dev/null; then
+if command -v mise &> /dev/null; then
   eval "$(mise activate bash)"
 fi
 
