@@ -26,7 +26,7 @@
 "~/AppData/Roaming/nzskkserv" = { source = "src/nzskkserv", variants = [
   { os = "windows" },
 ] }
-"~/Library/Application Support/nzskkserv/config.toml" = { source = "src/nzskkserv", variants = [
+"~/Library/Application Support/nzskkserv/config.toml" = { source = "src/nzskkserv/config.toml", variants = [
   { os = "macos" },
 ] }
 
