@@ -16,3 +16,8 @@ format = "Skk"
 url = "https://raw.githubusercontent.com/ncaq/dic-nico-intersection-pixiv/master/public/dic-nico-intersection-pixiv-google.txt"
 encoding = "Utf8"
 format = "Mozc"
+
+[[dicts]]
+url = "https://ime.imas-db.jp/dist/skk-jisyo.imas.utf8"
+encoding = "Utf8"
+format = "Skk"
