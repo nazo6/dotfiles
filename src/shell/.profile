@@ -10,7 +10,10 @@ fi
 
 # External tools
 
-if command -v ssh-agent > /dev/null 2>&1 && [ -z "$SSH_AUTH_SOCK" ]; then
+# Machine-local SSH agent configuration (not managed in dotfiles)
+if [ -r "$HOME/.config/ssh/agent.env" ]; then
+  . "$HOME/.config/ssh/agent.env"
+elif [ -z "$SSH_AUTH_SOCK" ] && command -v ssh-agent > /dev/null 2>&1; then
   eval "$(ssh-agent -s)" > /dev/null
 fi
 
