@@ -5,6 +5,10 @@ esac
 
 echo "# You are using bash"
 
+##### Shared shell functions #####
+
+[ -r "$HOME/.config/shell/dotfiles.sh" ] && . "$HOME/.config/shell/dotfiles.sh"
+
 # External tools
 
 if command -v mise &> /dev/null; then

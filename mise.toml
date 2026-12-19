@@ -8,6 +8,7 @@
 "~/.profile" = { source = "src/shell/.profile", variants = [{ os = "unix" }] }
 "~/.zprofile" = { source = "src/shell/.zprofile", variants = [{ os = "unix" }] }
 "~/.zshrc" = { source = "src/shell/.zshrc", variants = [{ os = "unix" }] }
+"~/.config/shell/dotfiles.sh" = { source = "src/shell/dotfiles.sh", variants = [{ os = "unix" }] }
 
 "~/.config/ghostty" = { source = "src/ghostty", variants = [{ os = "unix" }] }
 

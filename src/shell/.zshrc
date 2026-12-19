@@ -29,6 +29,10 @@ setopt mark_dirs
 
 alias reload='source ~/.zshrc'
 
+##### Shared shell functions #####
+
+[ -r "$HOME/.config/shell/dotfiles.sh" ] && . "$HOME/.config/shell/dotfiles.sh"
+
 ##### External tools #####
 
 if command -v /opt/homebrew/bin/brew &> /dev/null; then
