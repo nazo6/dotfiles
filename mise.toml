@@ -9,6 +9,8 @@
 "~/.zprofile" = { source = "src/shell/.zprofile", variants = [{ os = "unix" }] }
 "~/.zshrc" = { source = "src/shell/.zshrc", variants = [{ os = "unix" }] }
 
+"~/.config/ghostty" = { source = "src/ghostty", variants = [{ os = "unix" }] }
+
 "~/AppData/Roaming/gitui" = { source = "src/gitui", variants = [
   { os = "windows" },
 ] }
