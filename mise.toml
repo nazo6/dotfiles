@@ -12,6 +12,8 @@
 
 "~/.config/ghostty" = { source = "src/ghostty", variants = [{ os = "unix" }] }
 
+"~/.config/opencode" = { source = "src/opencode", mode = "symlink-each" }
+
 "~/AppData/Roaming/gitui" = { source = "src/gitui", variants = [
   { os = "windows" },
 ] }
