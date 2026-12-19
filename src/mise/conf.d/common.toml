@@ -1,6 +1,8 @@
 [tools]
 node = "lts"
 starship = "latest"
+ghq = "latest"
+zoxide = "latest"
 
 [shell_alias]
 ll = "{% if exec(command='command -v eza || true') %}eza -la{% else %}ls -la{% endif %}"
