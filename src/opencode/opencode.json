@@ -1,5 +1,8 @@
 {
 	"$schema": "https://opencode.ai/config.json",
+	"policies": [
+		{ "action": "provider.use", "resource": "opencode", "effect": "deny" }
+	],
 	"providers": {
 		"gateway": {
 			"name": "GoModel",
@@ -9,21 +12,6 @@
 			},
 			"discovery": {
 				"format": "openai"
-			},
-			"models": {
-				"deepseek/deepseek-v4.1-flash": {
-					"name": "DeepSeek V4.1 Flash",
-					"limit": {
-						"context": 1000000,
-						"output": 384000
-					},
-					"capabilities": {
-						"reasoning": {
-							"supported": true,
-							"effort": ["none", "low", "high", "max"]
-						}
-					}
-				}
 			}
 		}
 	},
