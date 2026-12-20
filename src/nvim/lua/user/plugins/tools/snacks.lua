@@ -6,7 +6,7 @@ return {
       "<C-g><C-g>",
       mode = { "n" },
       function()
-        Snacks.lazygit.open()
+        Snacks.lazygit.open({ auto_close = true })
       end,
     },
     {
