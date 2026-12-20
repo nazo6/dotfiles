@@ -10,6 +10,8 @@ _.path = [
   "~/.local/share/bob/nvim-bin",
   "~/.cargo/bin",
 ]
+# fzf colors aligned with the Kanagawa Wave palette
+FZF_DEFAULT_OPTS = "--color=fg:-1,bg:-1,fg+:#dcd7ba,bg+:#2d4f67,hl:#7e9cd8,hl+:#7fb4ca,prompt:#7e9cd8,query:#dcd7ba,pointer:#e46876,marker:#98bb6c,spinner:#7e9cd8,header:#7e9cd8,info:#c0a36e,border:#54546d"
 
 [shell_alias]
 ll = "{% if exec(command='command -v eza || true') %}eza -la{% else %}ls -la{% endif %}"

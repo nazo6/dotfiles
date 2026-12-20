@@ -1,13 +1,13 @@
 "$schema" = "https://starship.rs/config-schema.json"
 
 format = '''
-[╭─](bold green)$os$directory$hostname$git_branch$git_status[ ](bg:#444444)[](fg:#444444)$fill[](fg:#444444)[ ](bg:#444444)$status
-[╰─](bold green) '''
+[╭─](bold fg:#98bb6c)$os$directory$hostname$git_branch$git_status[ ](bg:#363646)[](fg:#363646)$fill[](fg:#363646)[ ](bg:#363646)$status
+[╰─](bold fg:#98bb6c) '''
 
 command_timeout = 2000
 
 [os]
-style = "fg:#00afff bg:#444444"
+style = "fg:#7e9cd8 bg:#363646"
 format = "[ $symbol]($style)"
 disabled = false
 
@@ -27,19 +27,19 @@ Unknown = " "
 Windows = " "
 
 [directory]
-style = "fg:#00afff bg:#444444"
-format = "[│ ](bg:#444444)[$path]($style)"
+style = "fg:#7e9cd8 bg:#363646"
+format = "[│ ](bg:#363646)[$path]($style)"
 truncation_length = 5
 truncate_to_repo = false
 
 [hostname]
 ssh_only = true
 disabled = false
-style = "fg:#00ff00 bg:#444444"
-format = "[ @ ](bg:#444444)[$hostname $ssh_symbol]($style)"
+style = "fg:#98bb6c bg:#363646"
+format = "[ @ ](bg:#363646)[$hostname $ssh_symbol]($style)"
 
 [git_status]
-style = "bg:#444444 fg:#d7af00"
+style = "bg:#363646 fg:#e6c384"
 stashed = "  ${count}"
 ahead = " ⇡${count}"
 behind = " ⇣${count}"
@@ -53,15 +53,15 @@ untracked = "  ${count}"
 format = "[$stashed$staged$modified$renamed$untracked$deleted$conflicted$ahead_behind]($style)"
 
 [git_branch]
-style = "bg:#444444 fg:#98c379"
+style = "bg:#363646 fg:#98bb6c"
 symbol = ""
 format = "[  $symbol $branch]($style)"
 
 [fill]
 symbol = "·"
-style = "green"
+style = "fg:#98bb6c"
 
 [status]
-style = "bg:#444444"
+style = "bg:#363646 fg:#dcd7ba"
 disabled = false
 format = "[$symbol $status ]($style)"
