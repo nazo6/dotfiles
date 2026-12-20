@@ -1,0 +1,6 @@
+*.log
+flame.svg
+lua/user/local/*
+.luarc.json
+profile.nvim
+profile.json
