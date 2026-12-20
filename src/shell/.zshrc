@@ -44,20 +44,6 @@ if type mise &> /dev/null; then
 fi
 
 
-if type ghq &> /dev/null && type fzf &> /dev/null; then
-  gs() {
-    if [ $# -eq 0 ]; then
-      local repo_path
-      repo_path=$(ghq list | fzf --height 40% --reverse)
-      if [ -n "$repo_path" ]; then
-        cd "$(ghq root)/$repo_path"
-      fi
-    else
-      command ghq "$@"
-    fi
-  }
-fi
-
 if type starship &> /dev/null; then
   eval "$(starship init zsh)"
 fi

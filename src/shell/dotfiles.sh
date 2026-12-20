@@ -1,35 +1,29 @@
 dot() {
-  local dir="${MISE_DATA_DIR:-$HOME/.local/share/mise}/bootstrap-repo"
+  local script="$HOME/.config/shell/dot.mjs"
 
   case "${1:-cd}" in
     cd)
-      cd "$dir" || return
-      ;;
-    apply)
-      shift
-      mise -C "$dir" dotfiles apply --yes "$@"
-      ;;
-    update|up)
-      shift
-      mise bootstrap --from https://github.com/nazo6/dotfiles --update --yes "$@"
-      ;;
-    status)
-      mise -C "$dir" dotfiles status
-      ;;
-    edit)
-      local file="${2:-mise.toml}"
-      "${EDITOR:-nvim}" "$dir/$file"
+      local dir
+      dir="$(node "$script" path)" || return
+      if [ -n "$dir" ]; then
+        cd "$dir" || return
+      fi
       ;;
     *)
-      cat <<'EOF'
-usage: dot [cd | apply | update | status | edit [file]]
-  cd       dotfiles ディレクトリへ移動
-  apply    dotfiles を適用 (--force などはそのまま渡せます)
-  update   git pull して適用
-  status   適用状態を表示
-  edit     dotfiles のファイルを編集
-EOF
-      return 1
+      node "$script" "$@"
       ;;
   esac
+}
+
+gs() {
+  if [ $# -gt 0 ]; then
+    command ghq "$@"
+    return
+  fi
+
+  local dir
+  dir="$(node "$HOME/.config/shell/gs.mjs")" || return
+  if [ -n "$dir" ]; then
+    cd "$dir" || return
+  fi
 }

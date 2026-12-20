@@ -1,5 +1,7 @@
-$env:PATH = "$HOME\.local\bin;$HOME\.local\share\bob\nvim-bin;$HOME\.cargo\bin;" + $env:PATH
-$env:EDITOR = 'nvim'
+# --- mise (activate early so env/PATH are available to the rest of the profile) ---
+if (Get-Command mise -ErrorAction SilentlyContinue) {
+    Invoke-Expression (& mise activate pwsh | Out-String)
+}
 
 # --- PSReadLine & History Settings ---
 if (Get-Module -ListAvailable -Name PSReadLine) {
@@ -33,27 +35,34 @@ function reload {
     Write-Host "PowerShell profile reloaded." -ForegroundColor Green
 }
 
-# --- ghq + fzf (gs function) ---
-if ((Get-Command ghq -ErrorAction SilentlyContinue) -and (Get-Command fzf -ErrorAction SilentlyContinue)) {
-    function gs {
-        if ($args.Count -eq 0) {
-            $repoPath = ghq list | fzf --height 40% --reverse
-            if (-not [string]::IsNullOrWhiteSpace($repoPath)) {
-                $ghqRoot = ghq root
-                Set-Location (Join-Path $ghqRoot $repoPath)
-            }
-        } else {
-            ghq @args
+# --- dotfiles helper ---
+function dot {
+    $script = Join-Path $HOME '.config\shell\dot.mjs'
+    if ($args.Count -eq 0 -or $args[0] -eq 'cd') {
+        $dir = & node $script path
+        if ($LASTEXITCODE -eq 0 -and $dir) {
+            Set-Location $dir
         }
+    } else {
+        & node $script @args
+    }
+}
+
+# --- ghq + fzf (gs function) ---
+function gs {
+    if ($args.Count -gt 0) {
+        ghq @args
+        return
+    }
+
+    $script = Join-Path $HOME '.config\shell\gs.mjs'
+    $dir = & node $script
+    if ($LASTEXITCODE -eq 0 -and -not [string]::IsNullOrWhiteSpace($dir)) {
+        Set-Location $dir
     }
 }
 
 # --- External Tools Integrations ---
-# mise
-if (Get-Command mise -ErrorAction SilentlyContinue) {
-    Invoke-Expression (& mise activate pwsh | Out-String)
-}
-
 # Starship prompt
 if (Get-Command starship -ErrorAction SilentlyContinue) {
     Invoke-Expression (& starship init powershell | Out-String)

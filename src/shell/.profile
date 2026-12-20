@@ -1,12 +1,7 @@
 # env
 
+# Keep ~/.local/bin on PATH so mise can be found before activation.
 export PATH="$PATH:$HOME/.local/bin"
-export PATH=~/.local/share/bob/nvim-bin:$PATH
-export PATH=~/.cargo/bin:$PATH
-
-if command -v nvim > /dev/null 2>&1; then
-  export EDITOR='nvim'
-fi
 
 # External tools
 
