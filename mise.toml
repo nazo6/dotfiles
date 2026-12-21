@@ -27,16 +27,16 @@
   { os = "windows" },
 ] }
 
-"~/.config/nzskkserv" = { source = "src/nzskkserv", variants = [
-  { os = "linux" },
-] }
-"~/AppData/Roaming/nzskkserv" = { source = "src/nzskkserv", variants = [
-  { os = "windows" },
-] }
+# "~/.config/nzskkserv" = { source = "src/nzskkserv", variants = [
+#   { os = "linux" },
+# ] }
+# "~/AppData/Roaming/nzskkserv" = { source = "src/nzskkserv", variants = [
+#   { os = "windows" },
+# ] }
 "~/Library/Application Support/nzskkserv/config.toml" = { source = "src/nzskkserv/config.toml", variants = [
   { os = "macos" },
 ] }
 
-"~/AppData/Roaming/CorvusSKK/config.xml" = { source = "src/corvusskk/config.xml", variants = [
-  { os = "windows" },
-] }
+# "~/AppData/Roaming/CorvusSKK/config.xml" = { source = "src/corvusskk/config.xml", variants = [
+#   { os = "windows" },
+# ] }
