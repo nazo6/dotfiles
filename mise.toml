@@ -1,42 +1,70 @@
-[dotfiles]
-"~/.config/mise" = { source = "src/mise", mode = "symlink-each" }
+# Mise
 
-"~/.config/starship.toml" = { source = "src/starship/starship.toml", mode = "symlink" }
+[dotfiles."~/.config/mise"]
+source = "src/mise"
+mode = "symlink-each"
 
-"~/.bashrc" = { source = "src/shell/.bashrc", variants = [{ os = "unix" }] }
-"~/.bash_profile" = { source = "src/shell/.bash_profile", variants = [{ os = "unix" }] }
-"~/.profile" = { source = "src/shell/.profile", variants = [{ os = "unix" }] }
-"~/.zprofile" = { source = "src/shell/.zprofile", variants = [{ os = "unix" }] }
-"~/.zshrc" = { source = "src/shell/.zshrc", variants = [{ os = "unix" }] }
-"~/.config/shell" = { source = "src/shell" }
+# Shell common
 
-"~/.config/ghostty" = { source = "src/ghostty", variants = [{ os = "unix" }] }
+[dotfiles."~/.config/starship.toml"]
+source = "src/starship/starship.toml"
+mode = "symlink"
 
-"~/.config/nvim" = { source = "src/nvim" }
+# Unix shell
 
-"~/.config/opencode" = { source = "src/opencode", mode = "symlink-each" }
+[dotfiles."~/.bashrc"]
+source = "src/shell/.bashrc"
+variants = [{ os = "unix" }]
 
-"~/AppData/Roaming/gitui" = { source = "src/gitui", variants = [
-  { os = "windows" },
-] }
-"~/.config/gitui" = { source = "src/gitui", variants = [{ os = "unix" }] }
+[dotfiles."~/.bash_profile"]
+source = "src/shell/.bash_profile"
+variants = [{ os = "unix" }]
 
-"~/.config/wezterm" = { source = "src/wezterm" }
+[dotfiles."~/.profile"]
+source = "src/shell/.profile"
+variants = [{ os = "unix" }]
 
-"~/Documents/PowerShell" = { source = "src/powershell", variants = [
-  { os = "windows" },
-] }
+[dotfiles."~/.zprofile"]
+source = "src/shell/.zprofile"
+variants = [{ os = "unix" }]
 
-# "~/.config/nzskkserv" = { source = "src/nzskkserv", variants = [
-#   { os = "linux" },
-# ] }
-# "~/AppData/Roaming/nzskkserv" = { source = "src/nzskkserv", variants = [
-#   { os = "windows" },
-# ] }
-"~/Library/Application Support/nzskkserv/config.toml" = { source = "src/nzskkserv/config.toml", variants = [
-  { os = "macos" },
-] }
+[dotfiles."~/.zshrc"]
+source = "src/shell/.zshrc"
+variants = [{ os = "unix" }]
 
-# "~/AppData/Roaming/CorvusSKK/config.xml" = { source = "src/corvusskk/config.xml", variants = [
-#   { os = "windows" },
-# ] }
+[dotfiles."~/.config/shell"]
+source = "src/shell"
+
+# Windows shell
+
+[dotfiles."~/Documents/PowerShell"]
+source = "src/powershell"
+variants = [{ os = "windows" }]
+
+# App config
+
+[dotfiles."~/.config/ghostty"]
+source = "src/ghostty"
+variants = [{ os = "unix" }]
+
+[dotfiles."~/.config/nvim"]
+source = "src/nvim"
+
+[dotfiles."~/.config/opencode"]
+source = "src/opencode"
+mode = "symlink-each"
+
+[dotfiles."~/AppData/Roaming/gitui"]
+source = "src/gitui"
+variants = [{ os = "windows" }]
+
+[dotfiles."~/.config/gitui"]
+source = "src/gitui"
+variants = [{ os = "unix" }]
+
+[dotfiles."~/.config/wezterm"]
+source = "src/wezterm"
+
+[dotfiles."~/.config/tern"]
+source = "src/tern"
+mode = "symlink-each"

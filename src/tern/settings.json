@@ -1,0 +1,13 @@
+{
+  "theme": "Dark",
+  "cursor": {
+    "programs": true
+  },
+  "font_family": "PlemolJP Console NF",
+  "font_weight": 500,
+  "code_font": "PlemolJP Console NF",
+  "material": "Solid",
+  "agents": {
+    "auto_acp": true
+  }
+}
